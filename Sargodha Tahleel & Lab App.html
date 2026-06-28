@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="theme-color" content="#B8860B">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Sargodha Gold">
+<title>Sargodha Tahleel & Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-dark: #8B6914;
+    --gold-light: #F0D080;
+    --gold-pale: #FDF6E3;
+    --black: #1A1208;
+    --charcoal: #2C2415;
+    --warm-gray: #6B5C3E;
+    --cream: #FAF4E8;
+    --white: #FFFFFF;
+    --red: #C0392B;
+    --green: #27AE60;
+    --shadow: 0 4px 24px rgba(180,140,20,0.13);
+    --shadow-lg: 0 8px 40px rgba(180,140,20,0.18);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--cream);
+    color: var(--black);
+    min-height: 100vh;
+    padding-bottom: 80px;
+    overflow-x: hidden;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: linear-gradient(135deg, #1A1208 0%, #2C2415 60%, #3D3020 100%);
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.4);
+  }
+  .header-inner {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+  }
+  .logo-circle {
+    width: 52px; height: 52px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 50%, var(--gold) 100%);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 2px 10px rgba(201,168,76,0.5);
+    position: relative;
+    overflow: hidden;
+  }
+  .logo-circle::before {
+    content: '';
+    position: absolute;
+    inset: 3px;
+    border-radius: 50%;
+    background: #1A1208;
+  }
+  .logo-text {
+    position: relative;
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--gold-light);
+    letter-spacing: 0.5px;
+    text-align: center;
+    line-height: 1.1;
+  }
+  .header-info { flex: 1; }
+  .header-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--gold-light);
+    letter-spacing: 0.3px;
+  }
+  .header-subtitle {
+    font-size: 11px;
+    color: rgba(240,208,128,0.65);
+    margin-top: 1px;
+    font-weight: 400;
+  }
+  .live-dot {
+    display: flex; align-items: center; gap: 5px;
+    font-size: 10px;
+    color: var(--green);
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  .live-dot::before {
+    content: '';
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--green);
+    animation: pulse 1.5s infinite;
+  }
+  @keyframes pulse {
+    0%,100% { opacity:1; transform:scale(1); }
+    50% { opacity:0.5; transform:scale(1.3); }
+  }
+
+  /* ── NAV ── */
+  .nav-tabs {
+    display: flex;
+    background: rgba(255,255,255,0.05);
+    border-top: 1px solid rgba(201,168,76,0.2);
+  }
+  .nav-tab {
+    flex: 1; padding: 9px 4px;
+    text-align: center;
+    font-size: 10px;
+    font-weight: 500;
+    color: rgba(240,208,128,0.5);
+    cursor: pointer;
+    transition: all 0.2s;
+    border: none; background: none;
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+  }
+  .nav-tab.active { color: var(--gold-light); }
+  .nav-tab .tab-icon { font-size: 16px; }
+
+  /* ── PAGES ── */
+  .page { display: none; padding: 16px; }
+  .page.active { display: block; }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 18px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(201,168,76,0.12);
+  }
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--charcoal);
+    margin-bottom: 14px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .card-title .icon { font-size: 18px; }
+
+  /* ── GOLD PRICE HERO ── */
+  .price-hero {
+    background: linear-gradient(135deg, #1A1208 0%, #2C2415 100%);
+    border-radius: 20px;
+    padding: 24px 20px;
+    margin-bottom: 14px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+  }
+  .price-hero::before {
+    content: '';
+    position: absolute;
+    top: -30px; right: -30px;
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,168,76,0.15) 0%, transparent 70%);
+  }
+  .price-hero-label { font-size: 11px; color: rgba(240,208,128,0.6); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 4px; }
+  .price-hero-value { font-family: 'Playfair Display', serif; font-size: 38px; font-weight: 700; color: var(--gold-light); line-height: 1; }
+  .price-hero-unit { font-size: 14px; color: rgba(240,208,128,0.7); margin-top: 4px; }
+  .price-hero-updated { font-size: 10px; color: rgba(255,255,255,0.35); margin-top: 10px; }
+
+  /* ── RATES TABLE ── */
+  .rates-table { width: 100%; border-collapse: collapse; }
+  .rates-table th {
+    font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px;
+    color: var(--warm-gray); font-weight: 600;
+    padding: 0 0 10px 0; text-align: left;
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+  }
+  .rates-table th:not(:first-child) { text-align: right; }
+  .rates-table td { padding: 11px 0; font-size: 13px; border-bottom: 1px solid rgba(0,0,0,0.04); }
+  .rates-table td:not(:first-child) { text-align: right; }
+  .rates-table tr:last-child td { border-bottom: none; }
+  .karat-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+    color: white;
+    font-size: 10px; font-weight: 600;
+    padding: 2px 7px; border-radius: 20px;
+    margin-left: 6px;
+  }
+  .buy-price { color: var(--green); font-weight: 600; }
+  .sell-price { color: var(--red); font-weight: 600; }
+  .rate-name { font-weight: 500; color: var(--charcoal); }
+
+  /* ── CALCULATOR ── */
+  .calc-input-group { margin-bottom: 14px; }
+  .calc-label { font-size: 12px; font-weight: 600; color: var(--warm-gray); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; display: block; }
+  .calc-input {
+    width: 100%;
+    padding: 13px 16px;
+    border: 1.5px solid rgba(201,168,76,0.3);
+    border-radius: 12px;
+    font-size: 16px;
+    font-family: 'Inter', sans-serif;
+    background: var(--gold-pale);
+    color: var(--black);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .calc-input:focus { border-color: var(--gold); }
+  .calc-select {
+    width: 100%;
+    padding: 13px 16px;
+    border: 1.5px solid rgba(201,168,76,0.3);
+    border-radius: 12px;
+    font-size: 15px;
+    background: var(--gold-pale);
+    color: var(--black);
+    outline: none;
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23C9A84C' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+  }
+  .calc-btn {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+    color: white;
+    border: none;
+    border-radius: 14px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    box-shadow: 0 4px 15px rgba(139,105,20,0.35);
+    transition: transform 0.15s, box-shadow 0.15s;
+    margin-bottom: 14px;
+  }
+  .calc-btn:active { transform: scale(0.98); box-shadow: 0 2px 8px rgba(139,105,20,0.25); }
+  .calc-result {
+    background: linear-gradient(135deg, #1A1208 0%, #2C2415 100%);
+    border-radius: 14px;
+    padding: 20px;
+    text-align: center;
+    display: none;
+  }
+  .calc-result.show { display: block; }
+  .calc-result-label { font-size: 11px; color: rgba(240,208,128,0.6); text-transform: uppercase; letter-spacing: 1px; }
+  .calc-result-value { font-family: 'Playfair Display', serif; font-size: 30px; font-weight: 700; color: var(--gold-light); margin-top: 4px; }
+  .calc-result-detail { font-size: 12px; color: rgba(255,255,255,0.4); margin-top: 8px; }
+
+  /* ── ORDERS ── */
+  .btn-primary {
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+    color: white; border: none; border-radius: 12px;
+    padding: 13px 20px; font-size: 14px; font-weight: 600;
+    cursor: pointer; font-family: 'Inter', sans-serif;
+    transition: transform 0.15s; width: 100%;
+    box-shadow: 0 3px 12px rgba(139,105,20,0.3);
+  }
+  .btn-primary:active { transform: scale(0.98); }
+  .btn-secondary {
+    background: transparent;
+    color: var(--gold-dark); border: 1.5px solid var(--gold);
+    border-radius: 12px; padding: 11px 20px;
+    font-size: 13px; font-weight: 600;
+    cursor: pointer; font-family: 'Inter', sans-serif;
+    transition: all 0.15s;
+  }
+  .btn-secondary:active { background: var(--gold-pale); }
+
+  .order-form-grid { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+  .form-field { display: flex; flex-direction: column; gap: 5px; }
+  .form-label { font-size: 11px; font-weight: 600; color: var(--warm-gray); text-transform: uppercase; letter-spacing: 0.5px; }
+  .form-input {
+    padding: 12px 14px;
+    border: 1.5px solid rgba(201,168,76,0.25);
+    border-radius: 10px;
+    font-size: 14px;
+    background: var(--gold-pale);
+    color: var(--black);
+    outline: none;
+    font-family: 'Inter', sans-serif;
+    transition: border-color 0.2s;
+  }
+  .form-input:focus { border-color: var(--gold); }
+
+  .orders-list { display: flex; flex-direction: column; gap: 10px; }
+  .order-item {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 14px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    border-left: 4px solid var(--gold);
+    display: flex; justify-content: space-between; align-items: flex-start;
+  }
+  .order-item-info { flex: 1; }
+  .order-customer { font-weight: 600; font-size: 14px; color: var(--charcoal); }
+  .order-detail { font-size: 12px; color: var(--warm-gray); margin-top: 3px; }
+  .order-price { font-weight: 700; font-size: 15px; color: var(--gold-dark); text-align: right; }
+  .order-date { font-size: 10px; color: rgba(107,92,62,0.6); margin-top: 3px; }
+  .status-badge {
+    font-size: 10px; font-weight: 600; padding: 3px 8px; border-radius: 20px;
+    display: inline-block; margin-top: 5px; text-transform: uppercase; letter-spacing: 0.5px;
+  }
+  .status-pending { background: rgba(243,156,18,0.12); color: #E67E22; }
+  .status-done { background: rgba(39,174,96,0.12); color: var(--green); }
+
+  .empty-state {
+    text-align: center; padding: 40px 20px;
+    color: var(--warm-gray);
+  }
+  .empty-icon { font-size: 40px; margin-bottom: 10px; opacity: 0.4; }
+  .empty-text { font-size: 14px; }
+
+  /* ── ABOUT / CONTACT ── */
+  .shop-banner {
+    background: linear-gradient(135deg, #1A1208 0%, #2C2415 100%);
+    border-radius: 20px;
+    padding: 24px 20px;
+    margin-bottom: 14px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .shop-banner-logo {
+    width: 70px; height: 70px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+    margin: 0 auto 14px;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .shop-banner-logo::before {
+    content: '';
+    position: absolute;
+    inset: 4px;
+    border-radius: 50%;
+    background: #1A1208;
+  }
+  .shop-banner-logo-text {
+    position: relative;
+    font-family: 'Playfair Display', serif;
+    font-size: 16px; font-weight: 700;
+    color: var(--gold-light);
+    line-height: 1.1; text-align: center;
+  }
+  .shop-banner-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; font-weight: 700;
+    color: var(--gold-light);
+    line-height: 1.2;
+  }
+  .shop-banner-tagline {
+    font-size: 12px; color: rgba(240,208,128,0.6);
+    margin-top: 6px; letter-spacing: 0.5px;
+  }
+
+  .contact-item {
+    display: flex; align-items: center; gap: 14px;
+    padding: 14px;
+    background: var(--white);
+    border-radius: 14px;
+    margin-bottom: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    text-decoration: none;
+    color: inherit;
+    border: 1px solid rgba(201,168,76,0.1);
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .contact-item:active { transform: scale(0.98); }
+  .contact-icon {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; flex-shrink: 0;
+  }
+  .contact-label { font-size: 11px; color: var(--warm-gray); font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px; }
+  .contact-value { font-size: 15px; font-weight: 600; color: var(--charcoal); margin-top: 2px; }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.6);
+    z-index: 200;
+    display: none; align-items: flex-end;
+    backdrop-filter: blur(4px);
+  }
+  .modal-overlay.show { display: flex; }
+  .modal {
+    background: var(--white);
+    border-radius: 24px 24px 0 0;
+    padding: 20px 16px 32px;
+    width: 100%;
+    max-height: 85vh;
+    overflow-y: auto;
+    animation: slideUp 0.3s ease;
+  }
+  @keyframes slideUp {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+  }
+  .modal-handle { width: 40px; height: 4px; background: #E0D5C0; border-radius: 2px; margin: 0 auto 16px; }
+  .modal-title { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 600; color: var(--charcoal); margin-bottom: 16px; }
+  .modal-actions { display: flex; gap: 10px; margin-top: 14px; }
+
+  /* ── BOTTOM NAV ── */
+  .bottom-nav {
+    position: fixed; bottom: 0; left: 0; right: 0;
+    background: #1A1208;
+    display: flex;
+    border-top: 1px solid rgba(201,168,76,0.2);
+    z-index: 100;
+    padding-bottom: env(safe-area-inset-bottom, 0);
+  }
+  .bottom-nav-item {
+    flex: 1; padding: 10px 4px 8px;
+    text-align: center; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
+    border: none; background: none;
+    transition: all 0.2s;
+  }
+  .bottom-nav-item .nav-icon { font-size: 22px; }
+  .bottom-nav-item .nav-label { font-size: 9px; font-weight: 500; color: rgba(240,208,128,0.4); text-transform: uppercase; letter-spacing: 0.5px; }
+  .bottom-nav-item.active .nav-label { color: var(--gold-light); }
+  .bottom-nav-item.active .nav-icon { filter: drop-shadow(0 0 4px rgba(201,168,76,0.6)); }
+
+  /* ── DIVIDER ── */
+  .divider { height: 1px; background: linear-gradient(to right, transparent, rgba(201,168,76,0.2), transparent); margin: 14px 0; }
+
+  /* ── SECTION TITLE ── */
+  .section-title {
+    font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px;
+    color: var(--warm-gray); font-weight: 600; margin-bottom: 10px;
+  }
+
+  .row { display: flex; gap: 10px; }
+  .row .form-field { flex: 1; }
+
+  /* ── WHATSAPP ── */
+  .whatsapp-btn {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    background: #25D366; color: white;
+    border: none; border-radius: 12px;
+    padding: 14px; font-size: 15px; font-weight: 600;
+    cursor: pointer; font-family: 'Inter', sans-serif;
+    width: 100%; text-decoration: none;
+    margin-bottom: 10px;
+  }
+
+  .urdu-text { font-size: 18px; direction: rtl; }
+  .info-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid rgba(0,0,0,0.05); }
+  .info-row:last-child { border-bottom: none; }
+  .info-row-label { font-size: 13px; color: var(--warm-gray); }
+  .info-row-value { font-size: 13px; font-weight: 600; color: var(--charcoal); }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-inner">
+    <div class="logo-circle">
+      <div class="logo-text">ST<br>L</div>
+    </div>
+    <div class="header-info">
+      <div class="header-title">Sargodha Tahleel & Lab</div>
+      <div class="header-subtitle">سرگودھا تحلیل اینڈ لیب • Faisalabad</div>
+    </div>
+    <div class="live-dot">Live</div>
+  </div>
+</div>
+
+<!-- PAGES -->
+
+<!-- HOME PAGE -->
+<div class="page active" id="page-home">
+
+  <!-- Price Hero -->
+  <div class="price-hero">
+    <div class="price-hero-label">24K Gold — Per Tola (PKR)</div>
+    <div class="price-hero-value" id="main-price">₨ 436,000</div>
+    <div class="price-hero-unit">Pakistani Rupees per Tola</div>
+    <div class="price-hero-updated" id="last-updated">Loading live rate...</div>
+  </div>
+
+  <!-- Rates Table -->
+  <div class="card">
+    <div class="card-title"><span class="icon">📊</span> Gold Live Rates</div>
+    <table class="rates-table">
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Karat</th>
+          <th>Buy</th>
+          <th>Sell</th>
+        </tr>
+      </thead>
+      <tbody id="rates-tbody">
+        <tr>
+          <td><span class="rate-name">ARY Pc</span></td>
+          <td><span class="karat-badge">24K</span></td>
+          <td class="buy-price">436,000</td>
+          <td class="sell-price">437,000</td>
+        </tr>
+        <tr>
+          <td><span class="rate-name">Pathoor</span></td>
+          <td><span class="karat-badge">23.75K</span></td>
+          <td class="buy-price">430,500</td>
+          <td class="sell-price">431,500</td>
+        </tr>
+        <tr>
+          <td><span class="rate-name">Bar</span></td>
+          <td><span class="karat-badge">24K</span></td>
+          <td class="buy-price">436,500</td>
+          <td class="sell-price">437,500</td>
+        </tr>
+        <tr>
+          <td><span class="rate-name">22K Gold</span></td>
+          <td><span class="karat-badge">22K</span></td>
+          <td class="buy-price">399,700</td>
+          <td class="sell-price">400,700</td>
+        </tr>
+        <tr>
+          <td><span class="rate-name">21K Gold</span></td>
+          <td><span class="karat-badge">21K</span></td>
+          <td class="buy-price">381,500</td>
+          <td class="sell-price">382,500</td>
+        </tr>
+        <tr>
+          <td><span class="rate-name">18K Gold</span></td>
+          <td><span class="karat-badge">18K</span></td>
+          <td class="buy-price">327,000</td>
+          <td class="sell-price">328,000</td>
+        </tr>
+         <tr>
+          <td><span class="rate-name">Silver Live Rates STL 10 Tola</span></td>
+          <td><span class="karat-badge">24k</span></td>
+          <td class="buy-price">7,125</td>
+          <td class="sell-price">7,175</td>
+        </tr>
+         <tr>
+          <td><span class="rate-name">999 Rod</span></td>
+          <td><span class="karat-badge">24K</span></td>
+          <td class="buy-price">6,950</td>
+          <td class="sell-price">7,050</td>
+        </tr>
+
+      </tbody>
+    </table>
+    <div style="margin-top:10px; font-size:11px; color:var(--warm-gray);" id="rate-time">Updated just now</div>
+  </div>
+
+  <!-- Quick Contact -->
+  <div class="card">
+    <div class="card-title"><span class="icon">📞</span> Quick Contact</div>
+    <div style="display:flex; gap:10px;">
+      <a href="tel:03295600055" style="flex:1; display:flex; align-items:center; justify-content:center; gap:6px; background:linear-gradient(135deg,#27AE60,#1e8449); color:white; border-radius:12px; padding:13px; font-size:13px; font-weight:600; text-decoration:none;">📞 Muhammad Wasif</a>
+      <a href="tel:03057366565" style="flex:1; display:flex; align-items:center; justify-content:center; gap:6px; background:linear-gradient(135deg,#2980B9,#1a5276); color:white; border-radius:12px; padding:13px; font-size:13px; font-weight:600; text-decoration:none;">📞 Abu Huzaifa</a>
+    </div>
+    <a href="https://wa.me/923295600055" class="whatsapp-btn" style="margin-top:10px; margin-bottom:0;">
+      <span>💬</span> WhatsApp Us
+    </a>
+  </div>
+
+</div>
+
+<!-- CALCULATOR PAGE -->
+<div class="page" id="page-calc">
+
+  <div class="card">
+    <div class="card-title"><span class="icon">🧮</span> Gold Price Calculator</div>
+
+    <div class="calc-input-group">
+      <label class="calc-label">Gold Type / Karat</label>
+      <select class="calc-select" id="calc-karat">
+        <option value="500000">24K Gold (₨ 500,000/tola)</option>
+        <option value="458000">22K Gold (₨ 458,000/tola)</option>
+        <option value="437000">21K Gold (₨ 437,000/tola)</option>
+        <option value="375000">18K Gold (₨ 375,000/tola)</option>
+        <option value="494500">Pathoor 23.75K (₨ 494,500/tola)</option>
+      </select>
+    </div>
+
+    <div class="calc-input-group">
+      <label class="calc-label">Weight Unit</label>
+      <select class="calc-select" id="calc-unit">
+        <option value="tola">Tola (11.66g)</option>
+        <option value="gram">Gram</option>
+        <option value="masha">Masha (0.97g)</option>
+        <option value="ratti">Ratti (0.12g)</option>
+      </select>
+    </div>
+
+    <div class="calc-input-group">
+      <label class="calc-label">Weight</label>
+      <input class="calc-input" type="number" id="calc-weight" placeholder="Enter weight..." min="0" step="0.01">
+    </div>
+
+    <div class="calc-input-group">
+      <label class="calc-label">Making Charges (per tola, optional)</label>
+      <input class="calc-input" type="number" id="calc-making" placeholder="e.g. 5000" min="0" step="100">
+    </div>
+
+    <button class="calc-btn" onclick="calculate()">⚖️ Calculate Price</button>
+
+    <div class="calc-result" id="calc-result">
+      <div class="calc-result-label">Total Gold Value</div>
+      <div class="calc-result-value" id="calc-total">₨ 0</div>
+      <div class="calc-result-detail" id="calc-breakdown"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">ℹ️</span> Weight Conversions</div>
+    <div class="info-row"><span class="info-row-label">1 Tola</span><span class="info-row-value">11.664 grams</span></div>
+    <div class="info-row"><span class="info-row-label">1 Masha</span><span class="info-row-value">0.972 grams</span></div>
+    <div class="info-row"><span class="info-row-label">1 Ratti</span><span class="info-row-value">0.1215 grams</span></div>
+    <div class="info-row"><span class="info-row-label">1 Tola</span><span class="info-row-value">12 Masha</span></div>
+    <div class="info-row"><span class="info-row-label">1 Masha</span><span class="info-row-value">8 Ratti</span></div>
+  </div>
+
+</div>
+
+<!-- ORDERS PAGE -->
+<div class="page" id="page-orders">
+
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+    <div class="section-title" style="margin-bottom:0;">Customer Records</div>
+    <button class="btn-primary" style="width:auto; padding:10px 16px; font-size:13px;" onclick="openOrderModal()">+ New Entry</button>
+  </div>
+
+  <div id="orders-list-container">
+    <div class="empty-state">
+      <div class="empty-icon">📋</div>
+      <div class="empty-text">No records yet.<br>Tap + New Entry to add one.</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ABOUT PAGE -->
+<div class="page" id="page-about">
+
+  <!-- Shop Banner -->
+  <div class="shop-banner">
+    <div class="shop-banner-logo">
+      <div class="shop-banner-logo-text">ST<br>L</div>
+    </div>
+    <div class="shop-banner-name">Sargodha Tahleel & Lab</div>
+    <div class="shop-banner-tagline">سرگودھا تحلیل اینڈ لیب</div>
+    <div class="shop-banner-tagline" style="margin-top:6px; font-size:13px; color:rgba(240,208,128,0.8);">پرچون سونے کی خریداری بھی کی جاتی ہے</div>
+    <div class="shop-banner-tagline" style="margin-top:4px;">Accurate Results, Better Health</div>
+  </div>
+
+  <!-- Contact Details -->
+  <div class="section-title">Contact</div>
+
+  <a href="tel:03295600055" class="contact-item">
+    <div class="contact-icon">📞</div>
+    <div>
+      <div class="contact-label">Muhammad Wasif</div>
+      <div class="contact-value">0329-5600055</div>
+    </div>
+  </a>
+
+  <a href="tel:03057366565" class="contact-item">
+    <div class="contact-icon">📞</div>
+    <div>
+      <div class="contact-label">Abu Huzaifa</div>
+      <div class="contact-value">0305-7366565</div>
+    </div>
+  </a>
+
+  <a href="https://wa.me/923295600055" class="contact-item">
+    <div class="contact-icon">💬</div>
+    <div>
+      <div class="contact-label">WhatsApp</div>
+      <div class="contact-value">0329-5600055</div>
+    </div>
+  </a>
+
+  <!-- Address -->
+  <div class="section-title" style="margin-top:6px;">Location</div>
+
+  <div class="card" style="margin-bottom:10px;">
+    <div style="display:flex; gap:12px; align-items:flex-start;">
+      <div style="font-size:24px; margin-top:2px;">📍</div>
+      <div>
+        <div style="font-weight:600; font-size:14px; color:var(--charcoal); margin-bottom:4px;">Jamal Plaza, Ground Floor</div>
+        <div style="font-size:13px; color:var(--warm-gray); line-height:1.6;">Shop No. 3, Rail Bazar<br>Faisalabad</div>
+        <div style="font-size:13px; color:var(--warm-gray); margin-top:4px; direction:rtl;">جمال پلازہ گراؤنڈ فلور شاپ نمبر 3 ریل بازار فیصل آباد</div>
+      </div>
+    </div>
+  </div>
+
+  <a href="https://maps.google.com/?q=Rail+Bazar+Faisalabad" class="contact-item" style="margin-bottom:14px;">
+    <div class="contact-icon">🗺️</div>
+    <div>
+      <div class="contact-label">Open in Maps</div>
+      <div class="contact-value">Get Directions</div>
+    </div>
+  </a>
+
+  <!-- Services -->
+  <div class="section-title">Services</div>
+  <div class="card">
+    <div style="display:flex; flex-direction:column; gap:8px;">
+      <div style="display:flex; align-items:center; gap:10px; font-size:13px;"><span>🥇</span> <span>Retail Gold Buying & Selling (پرچون سونے کی خریداری)</span></div>
+      <div class="divider" style="margin:2px 0;"></div>
+      <div style="display:flex; align-items:center; gap:10px; font-size:13px;"><span>🔬</span> <span>Gold Purity Testing & Verification</span></div>
+      <div class="divider" style="margin:2px 0;"></div>
+      <div style="display:flex; align-items:center; gap:10px; font-size:13px;"><span>⚖️</span> <span>Accurate Weight Measurement</span></div>
+      <div class="divider" style="margin:2px 0;"></div>
+      <div style="display:flex; align-items:center; gap:10px; font-size:13px;"><span>📜</span> <span>Jewelry Certification</span></div>
+    </div>
+  </div>
+
+  <div style="text-align:center; font-size:11px; color:rgba(107,92,62,0.5); margin-top:20px; padding-bottom:10px;">
+    Sargodha Tahleel & Lab © 2025
+  </div>
+
+</div>
+
+<!-- BOTTOM NAV -->
+<div class="bottom-nav">
+  <button class="bottom-nav-item active" onclick="showPage('home', this)">
+    <span class="nav-icon">📈</span>
+    <span class="nav-label">Rates</span>
+  </button>
+  <button class="bottom-nav-item" onclick="showPage('calc', this)">
+    <span class="nav-icon">🧮</span>
+    <span class="nav-label">Calculator</span>
+  </button>
+  <button class="bottom-nav-item" onclick="showPage('orders', this)">
+    <span class="nav-icon">📋</span>
+    <span class="nav-label">Records</span>
+  </button>
+  <button class="bottom-nav-item" onclick="showPage('about', this)">
+    <span class="nav-icon">🏪</span>
+    <span class="nav-label">Shop</span>
+  </button>
+</div>
+
+<!-- NEW ORDER MODAL -->
+<div class="modal-overlay" id="order-modal">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title">New Customer Entry</div>
+
+    <div class="order-form-grid">
+      <div class="form-field">
+        <label class="form-label">Customer Name</label>
+        <input class="form-input" id="o-name" placeholder="e.g. Ahmed Khan" type="text">
+      </div>
+      <div class="form-field">
+        <label class="form-label">Phone</label>
+        <input class="form-input" id="o-phone" placeholder="03XX-XXXXXXX" type="tel">
+      </div>
+      <div class="row">
+        <div class="form-field">
+          <label class="form-label">Gold Type</label>
+          <select class="form-input" id="o-type" style="appearance:none;">
+            <option>24K YGL Pc</option>
+            <option>23.75K Pathoor</option>
+            <option>24K Bar</option>
+            <option>22K</option>
+            <option>21K</option>
+            <option>18K</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label class="form-label">Weight (Tola)</label>
+          <input class="form-input" id="o-weight" placeholder="e.g. 2.5" type="number" step="0.01">
+        </div>
+      </div>
+      <div class="form-field">
+        <label class="form-label">Total Price (PKR)</label>
+        <input class="form-input" id="o-price" placeholder="e.g. 500000" type="number">
+      </div>
+      <div class="form-field">
+        <label class="form-label">Transaction Type</label>
+        <select class="form-input" id="o-txtype" style="appearance:none;">
+          <option value="buy">Buy (خریداری)</option>
+          <option value="sell">Sell (فروخت)</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label class="form-label">Notes (Optional)</label>
+        <input class="form-input" id="o-notes" placeholder="Any notes..." type="text">
+      </div>
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn-secondary" onclick="closeOrderModal()" style="flex:1;">Cancel</button>
+      <button class="btn-primary" onclick="saveOrder()" style="flex:2;">Save Record</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── Navigation ──
+function showPage(id, btn) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.bottom-nav-item').forEach(b => b.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo(0,0);
+}
+
+// ── Live Rate Update ──
+function updateTime() {
+  const now = new Date();
+  const t = now.toLocaleTimeString('en-PK', {hour:'2-digit', minute:'2-digit'});
+  const d = now.toLocaleDateString('en-PK', {day:'numeric', month:'short', year:'numeric'});
+  document.getElementById('last-updated').textContent = 'Rates as of ' + d + ' • ' + t;
+  document.getElementById('rate-time').textContent = 'Updated at ' + t;
+}
+updateTime();
+setInterval(updateTime, 60000);
+
+// ── Calculator ──
+const TOLA_IN_GRAMS = 11.664;
+const MASHA_IN_GRAMS = 0.972;
+const RATTI_IN_GRAMS = 0.1215;
+
+function calculate() {
+  const pricePerTola = parseFloat(document.getElementById('calc-karat').value);
+  const unit = document.getElementById('calc-unit').value;
+  const weight = parseFloat(document.getElementById('calc-weight').value);
+  const making = parseFloat(document.getElementById('calc-making').value) || 0;
+
+  if (!weight || weight <= 0) {
+    alert('Please enter a valid weight.');
+    return;
+  }
+
+  let weightInTola;
+  if (unit === 'tola') weightInTola = weight;
+  else if (unit === 'gram') weightInTola = weight / TOLA_IN_GRAMS;
+  else if (unit === 'masha') weightInTola = weight * (MASHA_IN_GRAMS / TOLA_IN_GRAMS);
+  else if (unit === 'ratti') weightInTola = weight * (RATTI_IN_GRAMS / TOLA_IN_GRAMS);
+
+  const goldValue = pricePerTola * weightInTola;
+  const makingTotal = making * weightInTola;
+  const total = goldValue + makingTotal;
+
+  document.getElementById('calc-total').textContent = '₨ ' + Math.round(total).toLocaleString('en-PK');
+  const grams = (weightInTola * TOLA_IN_GRAMS).toFixed(3);
+  document.getElementById('calc-breakdown').textContent =
+    weightInTola.toFixed(4) + ' tola (' + grams + 'g) • Gold: ₨' + Math.round(goldValue).toLocaleString() +
+    (making ? ' • Making: ₨' + Math.round(makingTotal).toLocaleString() : '');
+  document.getElementById('calc-result').classList.add('show');
+}
+
+// ── Orders ──
+let orders = JSON.parse(localStorage.getItem('stl_orders') || '[]');
+
+function openOrderModal() {
+  document.getElementById('order-modal').classList.add('show');
+}
+function closeOrderModal() {
+  document.getElementById('order-modal').classList.remove('show');
+}
+
+function saveOrder() {
+  const name = document.getElementById('o-name').value.trim();
+  const phone = document.getElementById('o-phone').value.trim();
+  const type = document.getElementById('o-type').value;
+  const weight = document.getElementById('o-weight').value;
+  const price = document.getElementById('o-price').value;
+  const txtype = document.getElementById('o-txtype').value;
+  const notes = document.getElementById('o-notes').value.trim();
+
+  if (!name || !price) { alert('Please enter customer name and price.'); return; }
+
+  const order = {
+    id: Date.now(),
+    name, phone, type, weight, price: parseInt(price), txtype, notes,
+    date: new Date().toLocaleDateString('en-PK', {day:'numeric', month:'short', year:'numeric'}),
+    status: 'done'
+  };
+
+  orders.unshift(order);
+  localStorage.setItem('stl_orders', JSON.stringify(orders));
+  renderOrders();
+  closeOrderModal();
+
+  // Clear form
+  ['o-name','o-phone','o-weight','o-price','o-notes'].forEach(id => document.getElementById(id).value = '');
+}
+
+function renderOrders() {
+  const container = document.getElementById('orders-list-container');
+  if (orders.length === 0) {
+    container.innerHTML = '<div class="empty-state"><div class="empty-icon">📋</div><div class="empty-text">No records yet.<br>Tap + New Entry to add one.</div></div>';
+    return;
+  }
+
+  container.innerHTML = '<div class="orders-list">' + orders.map(o => `
+    <div class="order-item">
+      <div class="order-item-info">
+        <div class="order-customer">${o.name}</div>
+        <div class="order-detail">${o.type} • ${o.weight || '—'} tola • ${o.txtype === 'buy' ? '🟢 Buy' : '🔴 Sell'}</div>
+        ${o.phone ? `<div class="order-detail"><a href="tel:${o.phone}" style="color:var(--gold-dark); text-decoration:none;">${o.phone}</a></div>` : ''}
+        ${o.notes ? `<div class="order-detail" style="font-style:italic;">${o.notes}</div>` : ''}
+        <span class="status-badge status-done">✓ Completed</span>
+      </div>
+      <div>
+        <div class="order-price">₨ ${o.price.toLocaleString()}</div>
+        <div class="order-date">${o.date}</div>
+        <button onclick="deleteOrder(${o.id})" style="background:none;border:none;color:#C0392B;font-size:12px;cursor:pointer;margin-top:6px;padding:0;">🗑 Delete</button>
+      </div>
+    </div>
+  `).join('') + '</div>';
+}
+
+function deleteOrder(id) {
+  if (confirm('Delete this record?')) {
+    orders = orders.filter(o => o.id !== id);
+    localStorage.setItem('stl_orders', JSON.stringify(orders));
+    renderOrders();
+  }
+}
+
+renderOrders();
+
+// Close modal on backdrop tap
+document.getElementById('order-modal').addEventListener('click', function(e) {
+  if (e.target === this) closeOrderModal();
+});
+</script>
+</body>
+</html>
